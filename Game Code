@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Banking Lending Sudoku</title>
+<style>
+    body {
+        font-family: Montserrat, sans-serif;
+        background: #ffffff;
+        color: #1e1e1e;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #26619c;
+        margin-bottom: 10px;
+    }
+
+    #grid {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 2px;
+        max-width: 500px;
+        margin: 20px auto;
+    }
+
+    .cell {
+        border: 1px solid #26619c;
+        padding: 18px 4px;
+        font-size: 12px;
+        background: #FB8B23;
+        color: white;
+        cursor: pointer;
+    }
+
+    .empty {
+        background: white;
+        color: #1e1e1e;
+    }
+
+    .selected {
+        background: #26619c !important;
+        color: white !important;
+    }
+
+    #keywords {
+        margin-top: 20px;
+    }
+
+    .keyword {
+        display: inline-block;
+        margin: 5px;
+        padding: 10px 12px;
+        background: #26619c;
+        color: white;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    #status {
+        font-size: 18px;
+        margin-top: 20px;
+        color: #26619c;
+        font-weight: bold;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Banking Lending Sudoku</h1>
+<p>Fill the grid with each keyword appearing once per row, column & 3×3 block.</p>
+
+<div id="grid"></div>
+
+<div id="keywords"></div>
+
+<div id="status"></div>
+
+<script>
+const keywords = [
+    "Loan Origination",
+    "Underwriting",
+    "KYC/AML",
+    "Credit Risk",
+    "STP",
+    "IDP",
+    "Loan Disbursement",
+    "Compliance",
+    "Customer Experience"
+];
+
+const puzzle = [
+    ["Loan Origination", "", "", "KYC/AML", "", "STP", "", "", "Compliance"],
+    ["", "Underwriting", "", "", "IDP", "", "", "Loan Disbursement", ""],
+    ["Customer Experience", "", "Credit Risk", "", "", "KYC/AML", "", "", ""],
+    ["", "", "", "Loan Disbursement", "", "", "STP", "", "Underwriting"],
+    ["KYC/AML", "", "", "", "Credit Risk", "", "", "", "Loan Origination"],
+    ["Underwriting", "", "STP", "", "", "Loan Disbursement", "", "", ""],
+    ["", "", "", "STP", "", "", "Credit Risk", "", "Customer Experience"],
+    ["", "Loan Origination", "", "", "Compliance", "", "", "KYC/AML", ""],
+    ["Compliance", "", "", "Underwriting", "", "Customer Experience", "", "", "IDP"]
+];
+
+let selectedCell = null;
+
+function renderGrid() {
+    const grid = document.getElementById('grid');
+    grid.innerHTML = "";
+
+    puzzle.forEach((row, r) => {
+        row.forEach((value, c) => {
+            const cell = document.createElement('div');
+            cell.classList.add('cell');
+            if (value === "") cell.classList.add('empty');
+            cell.textContent = value;
+            cell.onclick = () => selectCell(r, c, cell);
+            grid.appendChild(cell);
+        });
+    });
+
+    const kwDiv = document.getElementById('keywords');
+    kwDiv.innerHTML = "";
+    keywords.forEach(kw => {
+        const btn = document.createElement('div');
+        btn.classList.add('keyword');
+        btn.textContent = kw;
+        btn.onclick = () => placeKeyword(kw);
+        kwDiv.appendChild(btn);
+    });
+}
+
+function selectCell(r, c, cell) {
+    document.querySelectorAll('.cell').forEach(c => c.classList.remove('selected'));
+    selectedCell = { r, c };
+    cell.classList.add('selected');
+}
+
+function placeKeyword(kw) {
+    if (!selectedCell) return;
+    puzzle[selectedCell.r][selectedCell.c] = kw;
+    renderGrid();
+    checkWin();
+}
+
+function checkWin() {
+    let flat = puzzle.flat();
+    if (!flat.includes("")) {
+        document.getElementById('status').textContent = "🎉 Congratulations! You completed the Banking Lending Sudoku!";
+    }
+}
+
+renderGrid();
+</script>
+
+</body>
+</html>
